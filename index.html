@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EatSurely AI – Food Allergen Scanner</title>
+  <meta name="description" content="Scan any food label instantly and know if it's safe for you. EatSurely AI detects allergens in seconds." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1e293b; }
+
+    /* NAV */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid #f1f5f9; z-index: 100; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #1b5e20; text-decoration: none; }
+    .nav-logo span { font-size: 28px; }
+    .nav-links a { margin-left: 28px; font-size: 14px; font-weight: 600; color: #64748b; text-decoration: none; }
+    .nav-links a:hover { color: #1b5e20; }
+    .nav-cta { background: #43a047; color: #fff; padding: 10px 22px; border-radius: 50px; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .nav-cta:hover { background: #2e7d32; }
+
+    /* HERO */
+    .hero { background: linear-gradient(160deg, #1b5e20 0%, #2e7d32 50%, #388e3c 100%); color: #fff; text-align: center; padding: 100px 24px 80px; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 50px; padding: 6px 18px; font-size: 13px; font-weight: 600; margin-bottom: 28px; letter-spacing: 0.5px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+    .hero h1 em { font-style: normal; color: #a5d6a7; }
+    .hero p { font-size: clamp(16px, 2vw, 20px); color: rgba(255,255,255,0.8); max-width: 560px; margin: 0 auto 40px; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #fff; color: #1b5e20; padding: 16px 32px; border-radius: 50px; font-size: 16px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary:hover { background: #f1f8e9; }
+    .btn-secondary { border: 2px solid rgba(255,255,255,0.5); color: #fff; padding: 16px 32px; border-radius: 50px; font-size: 16px; font-weight: 700; text-decoration: none; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    /* ALLERGENS STRIP */
+    .strip { background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 20px 24px; text-align: center; }
+    .strip p { font-size: 13px; color: #94a3b8; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .allergens { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .allergen-tag { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 50px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: #475569; }
+
+    /* FEATURES */
+    .features { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+    .section-label { text-align: center; font-size: 13px; font-weight: 700; color: #43a047; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .section-title { text-align: center; font-size: clamp(28px, 4vw, 42px); font-weight: 900; color: #1e293b; margin-bottom: 56px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .card { background: #f8fafc; border-radius: 24px; padding: 32px; border: 1.5px solid #e2e8f0; }
+    .card-icon { font-size: 40px; margin-bottom: 16px; }
+    .card h3 { font-size: 20px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+    .card p { font-size: 15px; color: #64748b; line-height: 1.6; }
+
+    /* HOW IT WORKS */
+    .how { background: linear-gradient(160deg, #1b5e20, #2e7d32); padding: 80px 24px; text-align: center; }
+    .how .section-label { color: #a5d6a7; }
+    .how .section-title { color: #fff; margin-bottom: 48px; }
+    .steps { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; max-width: 900px; margin: 0 auto; }
+    .step { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 32px 24px; flex: 1; min-width: 200px; max-width: 260px; }
+    .step-num { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #fff; margin: 0 auto 16px; }
+    .step h3 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+    /* SEVERITY */
+    .severity { padding: 80px 24px; max-width: 900px; margin: 0 auto; }
+    .severity-cards { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 40px; }
+    .sev { border-radius: 20px; padding: 24px 32px; flex: 1; min-width: 200px; text-align: center; }
+    .sev.fatal { background: #fee2e2; border: 2px solid #fca5a5; }
+    .sev.intolerance { background: #ffedd5; border: 2px solid #fdba74; }
+    .sev.mild { background: #fef9c3; border: 2px solid #fde047; }
+    .sev-dot { width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 10px; }
+    .fatal .sev-dot { background: #ef4444; }
+    .intolerance .sev-dot { background: #f97316; }
+    .mild .sev-dot { background: #eab308; }
+    .sev h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .fatal h3 { color: #b91c1c; }
+    .intolerance h3 { color: #c2410c; }
+    .mild h3 { color: #a16207; }
+    .sev p { font-size: 13px; line-height: 1.5; }
+    .fatal p { color: #991b1b; }
+    .intolerance p { color: #9a3412; }
+    .mild p { color: #854d0e; }
+
+    /* CTA */
+    .cta { background: #f8fafc; padding: 80px 24px; text-align: center; }
+    .cta h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; margin-bottom: 16px; }
+    .cta p { font-size: 18px; color: #64748b; margin-bottom: 36px; }
+
+    /* FOOTER */
+    footer { background: #1e293b; color: rgba(255,255,255,0.6); padding: 40px 24px; text-align: center; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .footer-links a:hover { color: #fff; }
+    footer p { font-size: 13px; }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="/"><span>🛡️</span> EatSurely AI</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+    <a class="nav-cta" href="#download">Download Free</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">🍎 AI-Powered Allergen Detection</div>
+    <h1>Eat with confidence.<br><em>Know what's in your food.</em></h1>
+    <p>EatSurely AI scans any food label in seconds and instantly alerts you to allergens that matter to you — in any language.</p>
+    <div class="hero-btns" id="download">
+      <a class="btn-primary" href="#">🍏 Download on App Store</a>
+      <a class="btn-secondary" href="#features">See how it works</a>
+    </div>
+  </section>
+
+  <div class="strip">
+    <p>Detects all major allergens</p>
+    <div class="allergens">
+      <span class="allergen-tag">🥜 Peanuts</span>
+      <span class="allergen-tag">🥛 Dairy</span>
+      <span class="allergen-tag">🌾 Gluten</span>
+      <span class="allergen-tag">🥚 Eggs</span>
+      <span class="allergen-tag">🫘 Soy</span>
+      <span class="allergen-tag">🌰 Tree Nuts</span>
+      <span class="allergen-tag">🦐 Shellfish</span>
+      <span class="allergen-tag">🐟 Fish</span>
+      <span class="allergen-tag">⚫ Sesame</span>
+      <span class="allergen-tag">🌼 Mustard</span>
+      <span class="allergen-tag">🥬 Celery</span>
+      <span class="allergen-tag">🌸 Lupin</span>
+      <span class="allergen-tag">🍷 Sulphites</span>
+      <span class="allergen-tag">🦑 Molluscs</span>
+    </div>
+  </div>
+
+  <section class="features" id="features">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">Everything you need to eat safely</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">📸</div>
+        <h3>Instant Label Scanning</h3>
+        <p>Point your camera at any ingredient list. Our AI reads and analyses it in seconds — no barcode needed.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Any Language</h3>
+        <p>Travelling abroad? EatSurely AI detects allergens in ingredient lists written in any language and translates them for you.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👥</div>
+        <h3>Multiple Profiles</h3>
+        <p>Create profiles for every member of your family with their own allergen settings. Switch in one tap.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <h3>Trace Allergen Warnings</h3>
+        <p>Catches "may contain" and cross-contamination warnings that are easy to miss on busy labels.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Scan History</h3>
+        <p>Every scan is saved so you can revisit products you've checked before without scanning again.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🥗</div>
+        <h3>Nutritional Info</h3>
+        <p>See calories, protein, carbs, fat and more alongside allergen results — all from a single scan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Three steps to safe eating</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Set your allergens</h3>
+        <p>Tell EatSurely AI which allergens to watch out for and how severe each one is for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Scan the label</h3>
+        <p>Open the app, point the camera at the ingredient list, and tap scan. That's it.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get your result</h3>
+        <p>Instantly see if the product is safe, has a warning, or contains a dangerous allergen for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="severity">
+    <p class="section-label">Safety Ratings</p>
+    <h2 class="section-title">Personalised severity levels</h2>
+    <div class="severity-cards">
+      <div class="sev fatal">
+        <div class="sev-dot"></div>
+        <h3>Fatal</h3>
+        <p>Life-threatening allergy. EatSurely AI gives the strongest alert and flags even trace amounts.</p>
+      </div>
+      <div class="sev intolerance">
+        <div class="sev-dot"></div>
+        <h3>Intolerance</h3>
+        <p>Causes discomfort. You'll get a clear warning so you can make an informed decision.</p>
+      </div>
+      <div class="sev mild">
+        <div class="sev-dot"></div>
+        <h3>Mild</h3>
+        <p>Minor sensitivity. Flagged so you're always aware, without unnecessary alarm.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to eat with confidence?</h2>
+    <p>Free to download. No subscription required.</p>
+    <a class="btn-primary" style="display:inline-flex; background:#43a047; color:#fff;" href="#">🍏 Download on the App Store</a>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy Policy</a>
+    </div>
+    <p>© 2025 EatSurely AI. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

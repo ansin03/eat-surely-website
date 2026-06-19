@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support – EatSurely AI</title>
+  <meta name="description" content="Get help with EatSurely AI. FAQ, contact support, and troubleshooting guides." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #1e293b; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 1px solid #f1f5f9; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: #1b5e20; text-decoration: none; }
+    .nav-logo span { font-size: 28px; }
+    .nav-links a { margin-left: 28px; font-size: 14px; font-weight: 600; color: #64748b; text-decoration: none; }
+    .nav-links a:hover { color: #1b5e20; }
+
+    .hero { background: linear-gradient(160deg, #1b5e20, #2e7d32); color: #fff; text-align: center; padding: 60px 24px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 900; margin-bottom: 12px; }
+    .hero p { font-size: 18px; color: rgba(255,255,255,0.8); }
+
+    .content { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
+
+    .contact-card { background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 20px; padding: 32px; text-align: center; margin-bottom: 48px; }
+    .contact-card h2 { font-size: 22px; font-weight: 800; color: #1b5e20; margin-bottom: 8px; }
+    .contact-card p { color: #4b5563; margin-bottom: 20px; font-size: 15px; }
+    .contact-card a { display: inline-block; background: #43a047; color: #fff; padding: 14px 28px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .contact-card a:hover { background: #2e7d32; }
+
+    h2.faq-title { font-size: 28px; font-weight: 900; margin-bottom: 24px; }
+
+    .faq { border: 1.5px solid #e2e8f0; border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
+    .faq summary { padding: 20px 24px; font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-size: 22px; font-weight: 400; color: #43a047; }
+    .faq[open] summary::after { content: '−'; }
+    .faq[open] summary { border-bottom: 1.5px solid #e2e8f0; }
+    .faq-body { padding: 20px 24px; font-size: 15px; color: #475569; line-height: 1.7; }
+    .faq-body p + p { margin-top: 10px; }
+
+    footer { background: #1e293b; color: rgba(255,255,255,0.6); padding: 40px 24px; text-align: center; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .footer-links a:hover { color: #fff; }
+    footer p { font-size: 13px; }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="/"><span>🛡️</span> EatSurely AI</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Support</h1>
+    <p>We're here to help. Find answers below or get in touch.</p>
+  </section>
+
+  <div class="content">
+
+    <div class="contact-card">
+      <h2>Contact Us</h2>
+      <p>Can't find what you're looking for? Send us an email and we'll get back to you within 24 hours.</p>
+      <a href="mailto:support@eat-surely.com">Email Support</a>
+    </div>
+
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+
+    <details class="faq">
+      <summary>How do I scan a food label?</summary>
+      <div class="faq-body">
+        <p>Open EatSurely AI and tap the scan button on the home screen. Point your camera at the ingredient list on the food packaging and tap the shutter button. The AI will analyse the ingredients and show you a result within a few seconds.</p>
+        <p>For best results, ensure the label is well-lit and the text is in focus before scanning.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>How do I add or change my allergens?</summary>
+      <div class="faq-body">
+        <p>Go to the Settings tab and select your profile. You'll see a list of all supported allergens — toggle any on or off. You can also set the severity level (Fatal, Intolerance, or Mild) for each allergen to get the right level of alert.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Can I create profiles for multiple family members?</summary>
+      <div class="faq-body">
+        <p>Yes. EatSurely AI supports multiple profiles. Go to Settings and tap "Add Profile" to create a new one. Each profile has its own name, emoji, and allergen settings. Switch between profiles with a single tap from the home screen.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>What languages can EatSurely AI read?</summary>
+      <div class="faq-body">
+        <p>EatSurely AI can detect allergens in ingredient lists written in any language. If the label is not in English, the app will also show you a translation of the ingredient list so you can read it yourself.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>What does the safety rating mean?</summary>
+      <div class="faq-body">
+        <p><strong>Safe</strong> — No allergens from your profile were detected in the product.</p>
+        <p><strong>Warning</strong> — The product may contain trace amounts of your allergens (e.g. "may contain" statements).</p>
+        <p><strong>Danger</strong> — One or more of your allergens were found directly in the ingredient list.</p>
+        <p><strong>Unknown</strong> — The app could not read the label clearly. Try scanning again in better lighting.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Is my scan history saved?</summary>
+      <div class="faq-body">
+        <p>Yes. Every scan is automatically saved to your History tab so you can review past products without scanning again. If you are signed in, your history is synced across your devices.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>Do I need an account to use EatSurely AI?</summary>
+      <div class="faq-body">
+        <p>No. You can use EatSurely AI as a guest without creating an account. Creating a free account lets you sync your profile and scan history across multiple devices.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>The scan result doesn't look right. What should I do?</summary>
+      <div class="faq-body">
+        <p>Try rescanning in better lighting with the full ingredient list visible. If you still believe the result is incorrect, please contact us at <a href="mailto:support@eat-surely.com" style="color:#43a047;">support@eat-surely.com</a> with the product name and a photo of the label so we can investigate.</p>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>How do I delete my account?</summary>
+      <div class="faq-body">
+        <p>To request deletion of your account and all associated data, please email us at <a href="mailto:support@eat-surely.com" style="color:#43a047;">support@eat-surely.com</a> with the subject line "Delete my account". We will process your request within 7 days.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/support">Support</a>
+      <a href="/privacy">Privacy Policy</a>
+    </div>
+    <p>© 2025 EatSurely AI. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
